@@ -37,14 +37,18 @@ b{display:block;color:#132038;font-size:36px;letter-spacing:-.04em}
 #contact a{display:inline-block;margin-top:22px;font-size:clamp(16px,3.6vw,36px);max-width:100%}
 @media(max-width:850px){.hero,article,.bio{grid-template-columns:100%;gap:26px}h1{font-size:clamp(50px,15vw,92px)}section{padding:38px 0}figure{padding-top:24px}svg{width:min(92%,203px)}}
 @media(max-width:480px){nav,.actions{gap:14px;font-size:14px}header{gap:12px;padding:16px 0}.button{padding:12px 16px}.logo{font-size:22px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:20px;margin-top:32px}
+.card{display:flex;flex-direction:column;align-items:start;padding:clamp(20px,3vw,36px);background:white;border:1px solid #d8dfeb;border-radius:20px}
+.card p{margin:14px 0 24px}.card a{margin-top:auto;font-weight:600}.card small{letter-spacing:.045em;font-size:12px}
+@media(max-width:540px){nav{width:100%;justify-content:space-between}header{gap:8px}}
 </style></head>
 <body>
-<header id="top"><a class="logo" href="#top">VB<em>.</em></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
+<header id="top"><a class="logo" href="#top">VB<em>.</em></a><nav><a href="#work">Work</a><a href="#code">GitHub</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
 <main>
 <div class="hero">
 <div class="intro"><small>Senior iOS Engineer</small>
 <h1>Vaibhav<br>Bangde<em>.</em></h1>
-<p>I build iOS apps for construction teams. My work helps crews log hours, find equipment and keep working when connectivity drops.</p>
+<p>With <strong>15+ years of experience</strong>, I lead iOS feature development at Hilti. I build apps that help construction crews track time and equipment, even when connectivity drops.</p>
 <div class="actions"><a class="button" href="#work">View projects ↓</a><a href="https://www.linkedin.com/in/vaibhav7888/">LinkedIn ↗</a></div></div>
 <figure>
 <svg viewBox="0 0 260 492" role="img" aria-label="Illustrative iPhone dashboard showing a weekly timesheet and daily shift totals" font-family="Arial,sans-serif" fill="#16223d">
@@ -67,14 +71,22 @@ b{display:block;color:#132038;font-size:36px;letter-spacing:-.04em}
 </svg>
 <figcaption>Timesheet concept · Illustrative data</figcaption></figure>
 </div>
-<section id="work"><h2>Selected projects</h2>
+<section id="work"><h2>Professional work</h2>
 <article><div><small>01 / Time tracking</small><h3>Hilti CrewCenter</h3></div>
 <div><p>Supervisors can start a timer on site or enter hours after a shift. Office teams review the timesheets and export them for payroll.</p><p>As an iOS feature lead, I helped rebuild the app and guided features through production releases. I worked with backend engineers to keep data in sync when crews moved in and out of coverage.</p><p class="stack">SwiftUI · GraphQL · MVVM</p></div></article>
-<article><div><small>02 / Asset tracking</small><h3>Hilti ON!Track &amp;<br>Trimble AllTrak Cloud</h3></div>
-<div><p>A tool can change hands several times between the warehouse and the jobsite. I worked on mobile apps that let teams identify equipment, record transfers and confirm deliveries.</p><p>We used NFC and Bluetooth tags to identify tools and sent location updates from the phone to the cloud.</p><p class="stack">Core Bluetooth · NFC · Core Location</p></div></article></section>
+<article><div><small>02 / Asset tracking</small><h3>Hilti ON!Track</h3></div>
+<div><p>A tool can change hands several times between the warehouse and the jobsite. I worked on mobile apps that let teams identify equipment, record transfers and confirm deliveries.</p></div></article>
+<article><div><small>03 / Connected equipment</small><h3>Trimble AllTrak Cloud</h3></div><div><p>To help teams locate tools across jobsites, we used NFC and Bluetooth tags to identify tools and sent location updates from the phone to the cloud.</p><p class="stack">Core Bluetooth · NFC · Core Location</p></div></article></section>
 <section><h2>Engineering results at Hilti</h2>
 <div class="stats"><p><b>50%</b>less memory use after profiling with Instruments</p><p><b>10%</b>faster cold starts</p><p><b>50% → 86%</b>unit test coverage in core modules</p><p><b>30%</b>shorter build and release cycles with Xcode Cloud</p></div></section>
-<section id="about" class="bio"><h2>About me</h2><div><p>I’m based in Pune, India, with 13 years in mobile development. I enjoy figuring out why a screen feels slow and helping teams break large iOS codebases into independent Swift packages.</p><p>On CrewCenter, I mentored a new graduate and a QA engineer moving into iOS development. I also run sessions on iOS fundamentals and app architecture.</p></div></section>
+<section id="about" class="bio"><h2>Engineering &amp; mentorship</h2><div><p>I’m based in Pune, India, with 15+ years of experience. I lead architecture reviews and help teams split large iOS codebases into independent Swift packages. I use Instruments to trace slow launches, rendering delays and memory leaks.</p><p>On CrewCenter, I mentored a new graduate and a QA engineer moving into iOS development. I also run sessions on iOS fundamentals and app architecture.</p></div></section>
+<section id="code"><h2>Selected GitHub projects</h2>
+<div class="cards">
+<div class="card"><small>Swift · UIKit · AlamofireImage</small><h3>Infinite Image Gallery</h3><p>The gallery loads 20 images at a time as you scroll. Caching lets the collection view reuse images when you scroll back.</p><a class="link" href="https://github.com/vaibahv7888/ShutterstockImageScrolling" aria-label="View Infinite Image Gallery on GitHub">View code ↗</a></div>
+<div class="card"><small>Swift · Swift Package Manager</small><h3>Courier Delivery Estimator</h3><p>A command-line tool calculates shipping costs after discounts and estimates delivery times by grouping packages into trips that fit each vehicle’s capacity.</p><a class="link" href="https://github.com/vaibahv7888/CommandLineApp" aria-label="View Courier Delivery Estimator on GitHub">View code ↗</a></div>
+<div class="card"><small>Swift · VIPER · XCTest</small><h3>NYTimes Top Stories</h3><p>A news reader built without third-party dependencies. VIPER separates fetching stories from preparing them for display, so each step can be tested independently.</p><a class="link" href="https://github.com/vaibahv7888/NYTimesTopStories" aria-label="View NYTimes Top Stories on GitHub">View code ↗</a></div>
+<div class="card"><small>React Native · TypeScript · Expo</small><h3>Authentication App</h3><p>A sign-up and login demo with form validation and optional session persistence. Jest tests cover the screens and shared authentication state.</p><a class="link" href="https://github.com/vaibahv7888/auth-app" aria-label="View Authentication App on GitHub">View code ↗</a></div>
+</div></section>
 <section id="contact"><h2>Get in touch</h2><a class="link" href="mailto:vaibhavbangde7888@gmail.com">vaibhavbangde7888@gmail.com ↗</a></section>
 </main><footer>© Vaibhav Bangde<a href="#top">Back to top ↑</a></footer>
 </body></html>
