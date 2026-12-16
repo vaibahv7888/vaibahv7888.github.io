@@ -69,4 +69,59 @@ b{display:block;color:#132038;font-size:36px;letter-spacing:-.04em}
 </div></section>
 <section id="contact"><h2>Get in touch</h2><a class="link" href="mailto:vaibhavbangde7888@gmail.com">vaibhavbangde7888@gmail.com ↗</a></section>
 </main><footer>© Vaibhav Bangde<a href="#top">Back to top ↑</a></footer>
+
+<!-- Portfolio analytics -->
+
+<div id="ga-choice" hidden role="region" aria-label="Analytics preferences" style="padding:16px 0;font:15px/1.5 system-ui">
+May I use Google Analytics cookies to measure visits, approximate location and link clicks? You can change this in the footer.
+<button type="button" id="ga-yes">Allow analytics</button>
+<button type="button" id="ga-no">Decline</button>
+</div>
+<style>#ga-choice button,#ga-settings{font:inherit;color:#2149bd;border:1px solid #becbea;background:white;border-radius:8px;padding:7px 12px;margin:5px;cursor:pointer}</style>
+<script>
+(()=>{
+const id='G-M3VTYNT3WC',key='portfolio-analytics-v1',box=document.getElementById('ga-choice');
+let active=false,choice;
+try{choice=localStorage.getItem(key)}catch{}
+const settings=document.createElement('button');
+settings.id='ga-settings';settings.type='button';settings.textContent='Analytics settings';
+document.querySelector('footer').append(settings);
+settings.onclick=()=>{box.hidden=false;box.scrollIntoView({block:'nearest'});document.getElementById('ga-no').focus()};
+function tag(){window.dataLayer.push(arguments)}
+function start(){
+ if(active)return;
+ active=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ tag('js',new Date());
+ tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:location.hostname});
+ const script=document.createElement('script');
+ script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+ document.head.append(script);
+}
+function choose(ok){
+ try{localStorage.setItem(key,ok?'yes':'no')}catch{}
+ box.hidden=true;
+ if(ok)return start();
+ window['ga-disable-'+id]=true;
+ for(const name of ['_ga','_ga_'+id.slice(2)])for(const domain of ['', '; Domain='+location.hostname])document.cookie=name+'=; Max-Age=0; Path=/'+domain;
+ if(active)location.reload();
+}
+document.getElementById('ga-yes').onclick=()=>choose(true);
+document.getElementById('ga-no').onclick=()=>choose(false);
+document.addEventListener('click',e=>{
+ if(!active)return;
+ const a=e.target.closest('a[href]');if(!a)return;
+ if(a.protocol==='mailto:')tag('event','email_click');
+ else if(a.hostname==='www.linkedin.com')tag('event','linkedin_click');
+ else if(a.hostname==='github.com'){
+ const project=a.pathname.split('/')[2];
+ if(project)tag('event','project_click',{project_name:project});
+ else tag('event','github_click');
+ }
+});
+if(choice==='yes')start();else if(choice!=='no'){document.querySelector('header').after(box);box.hidden=false}
+})();
+</script>
 </body></html>
